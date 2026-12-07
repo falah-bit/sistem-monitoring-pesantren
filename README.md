@@ -14,23 +14,6 @@ Aplikasi web monolitik Laravel (MVC) untuk manajemen dan monitoring **Pondok Pes
 
 ---
 
-## File & Folder yang Di-ignore (`.gitignore`)
-
-Saat mengunggah project ini ke GitHub, file dan folder berikut sudah diatur di `.gitignore` agar tidak ikut ter-upload (demi keamanan kredensial dan ukuran repository):
-
-- `.env`, `.env.backup`, `.env.production` *(berisi password database & `APP_KEY`)*
-- `/vendor` *(dependensi PHP dari Composer — diinstall ulang via `composer install`)*
-- `/node_modules` *(dependensi JS dari npm — diinstall ulang via `npm install`)*
-- `/public/build`, `/public/hot`, `/public/storage` *(hasil build Vite & symlink storage)*
-- `/storage/*.key`, `/storage/pail`, `/storage/app/backups`, `/storage/app/backup-temp`, `/storage/app/private/*`, `storage/logs/*`, `storage/framework/*` *(log, cache runtime, dan arsip backup database)*
-- `database/*.sqlite*` *(database uji lokal SQLite bila ada)*
-- `.phpunit.cache`, `.phpunit.result.cache`, `*.log`, `npm-debug.log`, `yarn-error.log`
-- Konfigurasi editor/OS: `.vscode`, `.idea`, `.fleet`, `.nova`, `.zed`, `.phpactor.json`, `.DS_Store`, `Thumbs.db`
-
-> **Catatan keamanan:** Jangan pernah menghapus `.env` dari `.gitignore` atau melakukan commit file `.env` ke GitHub. Gunakan `.env.example` sebagai template konfigurasi.
-
----
-
 ## Langkah Menjalankan di Device Baru Setelah `git clone`
 
 ### 1. Prasyarat
