@@ -16,7 +16,63 @@ Aplikasi web monolitik Laravel (MVC) untuk manajemen dan monitoring **Pondok Pes
 
 ## Langkah Menjalankan di Device Baru Setelah `git clone`
 
-### 1. Prasyarat
+### Cara 1: Menggunakan Docker *(Direkomendasikan)*
+
+Tidak perlu install PHP, Composer, Node.js, maupun PostgreSQL secara manual.
+
+#### 1. Prasyarat
+- **Git**
+- **Docker Desktop** (Windows/macOS) atau **Docker Engine + Docker Compose** (Linux)
+
+#### 2. Clone Repository
+```bash
+git clone https://github.com/falah-bit/sistem-monitoring-pesantren.git
+cd sistem-monitoring-pesantren
+```
+
+#### 3. Siapkan File `.env`
+- **Windows (PowerShell):**
+  ```powershell
+  Copy-Item .env.example .env
+  ```
+- **Linux / macOS / Git Bash:**
+  ```bash
+  cp .env.example .env
+  ```
+Buka `.env` dan isi `DB_PASSWORD` (misalnya `DB_PASSWORD=password_kuat_anda`). Nilai `DB_HOST=db` dan `APP_KEY` otomatis diatur oleh container saat pertama kali berjalan.
+
+#### 4. Build & Jalankan Container
+```bash
+docker compose up -d --build
+```
+
+#### 5. Jalankan Migrasi & Seeder Data Demo *(Sekali di Awal)*
+```bash
+docker compose exec app php artisan migrate --seed
+```
+
+#### 6. Akses Aplikasi
+Buka browser ke `http://localhost:8000`.
+
+#### Perintah Harian Docker
+- Matikan aplikasi (data database tetap tersimpan di volume `pgdata`):
+  ```bash
+  docker compose down
+  ```
+- Nyalakan kembali nanti:
+  ```bash
+  docker compose up -d
+  ```
+- Jalankan automated test di dalam container:
+  ```bash
+  docker compose exec app php artisan test
+  ```
+
+---
+
+### Cara 2: Instalasi Manual (Tanpa Docker)
+
+#### 1. Prasyarat
 Pastikan di perangkat baru sudah terpasang:
 - **Git**
 - **PHP >= 8.2** dengan ekstensi: `pdo_pgsql`, `pgsql`, `intl`, `mbstring`, `openssl`, `fileinfo`, `zip`, `gd`
@@ -24,19 +80,19 @@ Pastikan di perangkat baru sudah terpasang:
 - **Node.js & npm**
 - **PostgreSQL**
 
-### 2. Clone Repository
+#### 2. Clone Repository
 ```bash
-git clone <URL-REPOSITORY-GITHUB-ANDA>
+git clone https://github.com/falah-bit/sistem-monitoring-pesantren.git
 cd sistem-monitoring-pesantren
 ```
 
-### 3. Install Dependensi Backend & Frontend
+#### 3. Install Dependensi Backend & Frontend
 ```bash
 composer install
 npm install
 ```
 
-### 4. Siapkan File Environment (`.env`)
+#### 4. Siapkan File Environment (`.env`)
 Salin `.env.example` menjadi `.env`:
 - **Windows (PowerShell):**
   ```powershell
@@ -52,7 +108,7 @@ Lalu generate application key:
 php artisan key:generate
 ```
 
-### 5. Buat Database PostgreSQL & Atur `.env`
+#### 5. Buat Database PostgreSQL & Atur `.env`
 Buat user dan database baru di PostgreSQL (lewat `psql` atau pgAdmin):
 ```sql
 CREATE USER smp_user WITH PASSWORD 'password_kuat_anda';
@@ -70,13 +126,13 @@ DB_PASSWORD=password_kuat_anda
 ```
 *(Opsional: jika ingin menggunakan fitur backup database, isi `PG_DUMP_PATH` di `.env` ke direktori `bin` PostgreSQL apabila `pg_dump` belum terdaftar di PATH sistem.)*
 
-### 6. Jalankan Migrasi & Seeder Data Demo
+#### 6. Jalankan Migrasi & Seeder Data Demo
 ```bash
 php artisan migrate --seed
 ```
 Perintah ini akan membuat seluruh tabel database beserta role dan akun demo.
 
-### 7. Build Asset Frontend
+#### 7. Build Asset Frontend
 - Untuk langsung menjalankan tanpa dev server terpisah:
   ```bash
   npm run build
@@ -86,7 +142,7 @@ Perintah ini akan membuat seluruh tabel database beserta role dan akun demo.
   npm run dev
   ```
 
-### 8. Jalankan Server Aplikasi
+#### 8. Jalankan Server Aplikasi
 ```bash
 php artisan serve
 ```
