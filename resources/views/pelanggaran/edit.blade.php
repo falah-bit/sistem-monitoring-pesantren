@@ -9,7 +9,7 @@
     </x-slot>
 
     <div class="py-6 sm:py-8">
-        <div class="max-w-4xl mx-auto px-6 sm:px-8 space-y-6">
+        <div class="max-w-4xl mx-auto px-4 sm:px-8 space-y-6">
             @if ($errors->any())
                 <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-800 shadow-sm">
                     <ul class="list-disc list-inside space-y-1">

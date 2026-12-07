@@ -5,8 +5,8 @@
         </h2>
     </x-slot>
 
-    <div class="py-8">
-        <div class="w-full sm:px-6 lg:px-8 space-y-6">
+    <div class="py-6 sm:py-8">
+        <div class="w-full px-4 sm:px-6 lg:px-8 space-y-6">
             <div class="rounded-lg border border-gray-200 bg-white shadow-sm p-6">
                 <h3 class="text-lg font-semibold text-gray-800">{{ __($judul) }}</h3>
                 <p class="mt-1 text-sm text-gray-500">
@@ -41,6 +41,7 @@
                     </a>
                 </div>
 
+                <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200">
                     <thead class="bg-gray-50">
                         <tr>
@@ -85,6 +86,7 @@
                         @endforelse
                     </tbody>
                 </table>
+                </div>
                 <div class="p-4">{{ $staf->links() }}</div>
             </div>
         </div>

@@ -13,7 +13,15 @@
        x-bind:class="sidebarOpen ? 'translate-x-0' : '-translate-x-full sm:translate-x-0'">
 
     <!-- Logo dan branding pondok (Sesuai Mockup) -->
-    <div class="flex flex-col items-center border-b border-emerald-800/40 px-5 pt-6 pb-5 text-center">
+    <div class="relative flex flex-col items-center border-b border-emerald-800/40 px-5 pt-6 pb-5 text-center">
+        <button type="button"
+                @click="sidebarOpen = false"
+                aria-label="{{ __('Tutup menu navigasi') }}"
+                class="absolute right-3 top-3 inline-flex items-center justify-center rounded-lg p-1.5 text-emerald-200 hover:bg-white/10 hover:text-white focus:outline-none sm:hidden transition">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
         <a href="{{ route('dashboard') }}" class="group flex flex-col items-center">
             <!-- Lambang / Logo Pondok -->
             @if (file_exists(public_path('images/logo.png')))
@@ -177,8 +185,8 @@
         @endrole
     </nav>
 
-    <!-- Area Bawah & Siluet Masjid Islami (Diperbesar ke atas) -->
-    <div class="relative mt-auto h-36 overflow-hidden pointer-events-none">
+    <!-- Area Bawah & Siluet Masjid Islami (Disembunyikan di layar pendek/HP agar menu lega) -->
+    <div class="relative mt-auto hidden h-36 shrink-0 overflow-hidden pointer-events-none sm:block">
         <!-- Siluet Vektor Masjid -->
         <div class="absolute inset-x-0 bottom-0 flex justify-center opacity-30">
             <svg class="h-32 w-full text-black" viewBox="0 0 256 100" fill="currentColor" preserveAspectRatio="none">

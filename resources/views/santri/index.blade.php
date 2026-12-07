@@ -151,7 +151,7 @@
                         />
                     </div>
 
-                    <div class="w-40">
+                    <div class="w-full sm:w-40">
                         <select id="kelas_id" name="kelas_id"
                                 class="block w-full rounded-xl border-gray-200 py-2.5 text-xs shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-700">
                             <option value="">{{ __('Semua Kelas') }}</option>
@@ -163,7 +163,7 @@
                         </select>
                     </div>
 
-                    <div class="w-40">
+                    <div class="w-full sm:w-40">
                         <select id="status" name="status"
                                 class="block w-full rounded-xl border-gray-200 py-2.5 text-xs shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-700">
                             <option value="">{{ __('Semua Status') }}</option>
@@ -175,7 +175,7 @@
                         </select>
                     </div>
 
-                    <div class="w-44">
+                    <div class="w-full sm:w-44">
                         <select id="tahun_ajaran" name="tahun_ajaran"
                                 class="block w-full rounded-xl border-gray-200 py-2.5 text-xs shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-700">
                             <option value="">{{ __('Tahun Ajaran') }}</option>

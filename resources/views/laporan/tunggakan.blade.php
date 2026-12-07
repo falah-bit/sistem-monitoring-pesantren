@@ -137,12 +137,12 @@
             <!-- Filter Bar Form -->
             <div class="rounded-xl border border-gray-100 bg-white p-5 shadow-sm">
                 <form method="GET" action="{{ route('laporan.tunggakan') }}" class="flex flex-wrap items-center gap-3">
-                    <div class="w-48">
+                    <div class="w-full sm:w-48">
                         <input id="bulan" name="bulan" type="month" value="{{ $filter['bulan'] ?? '' }}"
                                class="block w-full rounded-xl border-gray-200 py-2.5 text-xs shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-700" />
                     </div>
 
-                    <div class="w-44">
+                    <div class="w-full sm:w-44">
                         <select id="kelas_id" name="kelas_id"
                                 class="block w-full rounded-xl border-gray-200 py-2.5 text-xs shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-700">
                             <option value="">{{ __('Semua Kelas') }}</option>
@@ -154,7 +154,7 @@
                         </select>
                     </div>
 
-                    <div class="w-44">
+                    <div class="w-full sm:w-44">
                         <select id="status" name="status"
                                 class="block w-full rounded-xl border-gray-200 py-2.5 text-xs shadow-sm focus:border-emerald-500 focus:ring-emerald-500 text-gray-700">
                             <option value="">{{ __('Semua Status') }}</option>

@@ -18,8 +18,10 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased">
-        <div x-data="{ sidebarOpen: false }" class="min-h-screen bg-gray-100">
+    <body class="font-sans antialiased overflow-x-hidden">
+        <div x-data="{ sidebarOpen: false }"
+             @keydown.escape.window="sidebarOpen = false"
+             class="min-h-screen bg-gray-100">
             @include('layouts.navigation')
 
             <!-- Overlay untuk sidebar saat layar kecil -->
@@ -28,7 +30,7 @@
                  class="fixed inset-0 z-40 bg-gray-900 bg-opacity-50 sm:hidden"
                  x-cloak></div>
 
-            <div class="min-h-screen sm:ms-64">
+            <div class="min-h-screen min-w-0 flex flex-col sm:ms-64">
                 @php
                     $modulAktif = collect(config('navigasi.modul'))->first(
                         fn (array $modul) => request()->routeIs($modul['rute'])
@@ -38,10 +40,12 @@
                 <!-- Konteks halaman: judul di kiri, peran/profil di kanan -->
                 @isset($header)
                     <header class="bg-white border-b border-gray-100 shadow-sm sticky top-0 z-30">
-                        <div class="w-full py-3.5 px-6 sm:px-8 lg:px-10 flex items-center justify-between gap-4">
+                        <div class="w-full py-3.5 px-4 sm:px-8 lg:px-10 flex items-center justify-between gap-2 sm:gap-4">
                             <div class="flex items-center gap-3 min-w-0">
-                                <button @click="sidebarOpen = true"
-                                        class="inline-flex items-center justify-center p-2 rounded-lg text-gray-500 hover:text-emerald-700 hover:bg-emerald-50 focus:outline-none sm:hidden transition">
+                                <button type="button"
+                                        @click="sidebarOpen = true"
+                                        aria-label="{{ __('Buka menu navigasi') }}"
+                                        class="inline-flex shrink-0 items-center justify-center p-2 rounded-lg text-gray-500 hover:text-emerald-700 hover:bg-emerald-50 focus:outline-none sm:hidden transition">
                                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                                     </svg>
@@ -170,14 +174,9 @@
                 @endisset
 
                 <!-- Page Content -->
-                <main>
+                <main class="flex-1">
                     {{ $slot }}
                 </main>
-
-                <!-- Footer konten, rata kanan -->
-                <footer class="w-full px-6 sm:px-8 lg:px-10 py-6 text-right text-xs text-gray-400">
-                    {{ __('Sistem Monitoring Pesantren') }}
-                </footer>
             </div>
         </div>
     </body>

@@ -9,12 +9,12 @@
     </x-slot>
 
     <div class="py-6 sm:py-8">
-        <div class="w-full px-6 sm:px-8 lg:px-10 space-y-6">
+        <div class="w-full px-4 sm:px-8 lg:px-10 space-y-6">
 
             <!-- Banner Sambutan & Tanggal (Sesuai Tampilan Admin) -->
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <h3 class="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 flex items-center gap-2">
                         <span>Assalamu’alaikum, Ust. {{ auth()->user()->nama }}</span>
                         <span class="text-2xl" role="img" aria-label="wave">👋</span>
                     </h3>

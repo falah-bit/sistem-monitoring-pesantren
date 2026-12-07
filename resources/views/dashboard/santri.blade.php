@@ -9,12 +9,12 @@
     </x-slot>
 
     <div class="py-6 sm:py-8">
-        <div class="w-full px-6 sm:px-8 lg:px-10 space-y-6">
+        <div class="w-full px-4 sm:px-8 lg:px-10 space-y-6">
 
             <!-- Banner Sambutan & Tanggal (Sesuai docs/ui-ux/admin/dashboard_admin.jpeg) -->
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <h3 class="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 flex items-center gap-2">
                         <span>{{ __('Assalamu\'alaikum, :nama', ['nama' => auth()->user()->nama]) }}</span>
                         <span class="text-2xl" role="img" aria-label="wave">👋</span>
                     </h3>
@@ -168,7 +168,7 @@
                                 <div class="border-b border-gray-200 w-full h-0"></div>
                             </div>
 
-                            <div class="relative flex h-52 items-end justify-between gap-4 px-2">
+                            <div class="relative flex h-52 items-end justify-between gap-2 sm:gap-4 px-1 sm:px-2">
                                 @foreach ($data['hafalanBulanan'] as $bulan)
                                     @php
                                         $tinggiRealisasi = (int) round(($bulan['jumlah'] / $maksHafalan) * 100);

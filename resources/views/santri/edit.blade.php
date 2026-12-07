@@ -5,9 +5,9 @@
         </h2>
     </x-slot>
 
-    <div class="py-8">
-        <div class="w-full sm:px-6 lg:px-8">
-            <div class="bg-white shadow-sm sm:rounded-lg p-6">
+    <div class="py-6 sm:py-8">
+        <div class="w-full px-4 sm:px-6 lg:px-8">
+            <div class="bg-white shadow-sm rounded-lg p-6">
                 <form method="POST" action="{{ route('santri.update', $santri) }}" class="space-y-6">
                     @method('PUT')
                     @include('santri._form')

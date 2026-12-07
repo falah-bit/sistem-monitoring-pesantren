@@ -18,7 +18,7 @@
     </x-slot>
 
     <div class="py-6 sm:py-8">
-        <div class="max-w-4xl mx-auto px-6 sm:px-8 space-y-6">
+        <div class="max-w-4xl mx-auto px-4 sm:px-8 space-y-6">
 
             <!-- Card Banner -->
             <div class="rounded-2xl bg-white border border-emerald-100 p-6 shadow-sm">

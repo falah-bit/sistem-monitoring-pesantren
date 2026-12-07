@@ -9,7 +9,7 @@
     </x-slot>
 
     <div class="py-6 sm:py-8">
-        <div class="w-full px-6 sm:px-8 lg:px-10 space-y-6">
+        <div class="w-full px-4 sm:px-8 lg:px-10 space-y-6">
 
             @if (session('success'))
                 <div class="flex items-center gap-3 rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm font-semibold text-emerald-800 shadow-sm">
@@ -140,7 +140,7 @@
                 </div>
 
                 <!-- 3 Kartu Metrik Hadir / Izin / Alpha (Kanan: 6 Kolom) -->
-                <div class="lg:col-span-6 grid grid-cols-3 gap-3">
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <!-- Hadir -->
                     <div class="rounded-2xl bg-[#ecfdf5] border border-emerald-200/60 p-4 shadow-sm flex items-center gap-3">
                         <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-sm shadow-emerald-700/20">

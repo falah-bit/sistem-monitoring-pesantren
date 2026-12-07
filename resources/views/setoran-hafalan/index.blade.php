@@ -25,7 +25,7 @@
                  this.activeSantriId = null;
              }
          }">
-        <div class="w-full px-6 sm:px-8 lg:px-10 space-y-6">
+        <div class="w-full px-4 sm:px-8 lg:px-10 space-y-6">
 
             @if (session('success'))
                 <div class="flex items-center gap-3 rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm font-semibold text-emerald-800 shadow-sm">
