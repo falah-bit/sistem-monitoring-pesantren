@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media print {
+    aside,
+    header,
+    footer,
+    form,
+    button,
+    a {
+        display: none !important;
+    }
+
+    body,
+    .min-h-screen {
+        background: #fff !important;
+        min-height: 0 !important;
+    }
+
+    .sm\:ms-64 {
+        margin-left: 0 !important;
+    }
+
+    .shadow-sm,
+    .shadow {
+        box-shadow: none !important;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+}
