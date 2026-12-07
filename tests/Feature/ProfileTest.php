@@ -18,7 +18,19 @@ class ProfileTest extends TestCase
         $this->actingAs($user)
             ->get('/profile')
             ->assertOk()
-            ->assertSee('Update Password');
+            ->assertSee('Update Password')
+            ->assertDontSee('Delete Account');
+    }
+
+    public function test_user_dan_admin_tidak_dapat_menghapus_akunnya_sendiri_lewat_profile(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->delete('/profile', ['password' => 'password'])
+            ->assertMethodNotAllowed();
+
+        $this->assertDatabaseHas('users', ['id' => $user->id]);
     }
 
     public function test_password_profile_dapat_diperbarui(): void

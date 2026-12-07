@@ -95,13 +95,44 @@ class StafTest extends TestCase
 
     public function test_non_admin_ditolak_mengakses_data_staf(): void
     {
+        $guruLain = User::where('username', 'guru2')->firstOrFail();
+
         foreach (['guru1', 'pengampu', 'wali1'] as $username) {
             $user = User::where('username', $username)->firstOrFail();
 
             $this->actingAs($user)->get(route('guru.index'))->assertForbidden();
+            $this->actingAs($user)->post(route('guru.store'), [
+                'nama' => 'Coba Tambah',
+                'username' => 'cobatambah',
+            ])->assertForbidden();
+            $this->actingAs($user)->delete(route('guru.destroy', $guruLain))->assertForbidden();
             $this->actingAs($user)->get(route('pengampu.index'))->assertForbidden();
             $this->actingAs($user)->get(route('wali.index'))->assertForbidden();
         }
+    }
+
+    public function test_admin_tidak_dapat_menghapus_akunnya_sendiri(): void
+    {
+        $admin = User::where('username', 'admin')->firstOrFail();
+        $admin->assignRole('guru');
+
+        $this->actingAs($admin)
+            ->delete(route('guru.destroy', $admin))
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('users', ['id' => $admin->id]);
+    }
+
+    public function test_admin_dapat_menghapus_user_lain(): void
+    {
+        $admin = User::where('username', 'admin')->firstOrFail();
+        $guru = User::where('username', 'guru3')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->delete(route('guru.destroy', $guru))
+            ->assertRedirect(route('guru.index'));
+
+        $this->assertDatabaseMissing('users', ['id' => $guru->id]);
     }
 
     public function test_audit_log_tidak_memiliki_tab_bar_horizontal(): void

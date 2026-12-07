@@ -140,10 +140,11 @@ class StafController extends Controller
             ->with('success', self::LABEL[$peran].' berhasil diperbarui.');
     }
 
-    public function destroy(User $staf, string $peran): RedirectResponse
+    public function destroy(Request $request, User $staf, string $peran): RedirectResponse
     {
         $this->validasiPeran($peran);
         abort_unless($staf->hasRole($peran), 404);
+        abort_if($request->user()->is($staf), 403, 'Admin tidak dapat menghapus akunnya sendiri.');
 
         $staf->removeRole($peran);
 

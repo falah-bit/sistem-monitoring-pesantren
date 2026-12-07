@@ -63,14 +63,16 @@
                                         <a href="{{ route($slug.'.edit', $item) }}" class="text-indigo-600 hover:text-indigo-900">
                                             {{ __('Ubah') }}
                                         </a>
-                                        <form method="POST" action="{{ route($slug.'.destroy', $item) }}"
-                                              onsubmit="return confirm('Yakin ingin menghapus data ini?');">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="text-red-600 hover:text-red-900">
-                                                {{ __('Hapus') }}
-                                            </button>
-                                        </form>
+                                        @if (! auth()->user()->is($item))
+                                            <form method="POST" action="{{ route($slug.'.destroy', $item) }}"
+                                                  onsubmit="return confirm('Yakin ingin menghapus data ini?');">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="text-red-600 hover:text-red-900">
+                                                    {{ __('Hapus') }}
+                                                </button>
+                                            </form>
+                                        @endif
                                     </div>
                                 </td>
                             </tr>
