@@ -27,7 +27,7 @@ class DashboardTest extends TestCase
         $this->actingAs($admin)
             ->get(route('dashboard.santri'))
             ->assertOk()
-            ->assertSee('Dashboard Santri')
+            ->assertSee('Dashboard Admin')
             ->assertSee('Total Santri')
             ->assertSee('Total Tunggakan');
     }

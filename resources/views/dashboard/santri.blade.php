@@ -1,9 +1,9 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard Santri') }}
+        <h2 class="font-semibold text-lg sm:text-xl text-gray-800 leading-tight">
+            {{ __('Dashboard Admin') }}
         </h2>
-        <p class="mt-1 text-sm text-gray-500">
+        <p class="mt-0.5 sm:mt-1 text-xs sm:text-sm text-gray-500">
             {{ __('Ringkasan dan analisis data administrasi pondok.') }}
         </p>
     </x-slot>
@@ -125,10 +125,10 @@
             </div>
 
             <!-- Konten Utama: Grafik & Aktivitas -->
-            <div class="grid gap-6 lg:grid-cols-3">
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 <!-- Kolom Kiri: Statistik Hafalan Santri (Chart Visual) -->
-                <div class="rounded-xl border border-gray-100 bg-white shadow-sm lg:col-span-2 flex flex-col justify-between">
-                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 px-6 py-4">
+                <div class="min-w-0 rounded-xl border border-gray-100 bg-white shadow-sm lg:col-span-2 flex flex-col justify-between overflow-hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-3 sm:gap-4 border-b border-gray-100 px-4 sm:px-6 py-4">
                         <div class="flex items-center gap-2">
                             <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -140,7 +140,7 @@
                                 <p class="text-xs text-gray-500">{{ __('Perbandingan hafalan santri terkini') }}</p>
                             </div>
                         </div>
-                        <div class="flex items-center gap-4">
+                        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
                             <div class="flex items-center gap-3 text-xs">
                                 <span class="inline-flex items-center gap-1.5 font-medium text-gray-600">
                                     <span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span> Target
@@ -155,7 +155,7 @@
                         </div>
                     </div>
 
-                    <div class="p-6">
+                    <div class="p-4 sm:p-6">
                         @php
                             $maksHafalan = max(1, ...array_column($data['hafalanBulanan'], 'jumlah'));
                         @endphp
@@ -210,8 +210,8 @@
                 </div>
 
                 <!-- Kolom Kanan: Aktivitas Terbaru -->
-                <div class="rounded-xl border border-gray-100 bg-white shadow-sm flex flex-col justify-between">
-                    <div class="flex items-center justify-between border-b border-gray-100 px-6 py-4">
+                <div class="min-w-0 rounded-xl border border-gray-100 bg-white shadow-sm flex flex-col justify-between overflow-hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 px-4 sm:px-6 py-4">
                         <div class="flex items-center gap-2">
                             <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
                                 <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -225,9 +225,9 @@
                         </a>
                     </div>
                     
-                    <div class="divide-y divide-gray-50 px-6 py-2 flex-1">
+                    <div class="divide-y divide-gray-50 px-4 sm:px-6 py-2 flex-1">
                         @forelse ($data['aktivitas'] as $aktivitas)
-                            <a href="{{ $aktivitas['url'] }}" class="group flex items-start gap-3 py-3.5 hover:bg-gray-50/80 -mx-3 px-3 rounded-lg transition">
+                            <a href="{{ $aktivitas['url'] }}" class="group flex items-start gap-2.5 sm:gap-3 py-3.5 hover:bg-gray-50/80 -mx-2 sm:-mx-3 px-2 sm:px-3 rounded-lg transition">
                                 <div class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full 
                                     @if(str_contains(strtolower($aktivitas['judul']), 'santri')) bg-emerald-100 text-emerald-600
                                     @elseif(str_contains(strtolower($aktivitas['judul']), 'setoran')) bg-sky-100 text-sky-600
@@ -265,9 +265,9 @@
             </div>
 
             <!-- Konten Bawah: Status Pembayaran Donut/Circle Progress & Ringkasan -->
-            <div class="grid gap-6 sm:grid-cols-1 lg:grid-cols-3">
+            <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
                 <!-- Status Pembayaran Donut Chart (SVG) -->
-                <div class="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
+                <div class="min-w-0 rounded-xl border border-gray-100 bg-white p-4 sm:p-6 shadow-sm">
                     <div class="flex items-center gap-2 border-b border-gray-100 pb-3">
                         <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -278,7 +278,7 @@
                         <h3 class="font-bold text-gray-900">{{ __('Status Pembayaran') }}</h3>
                     </div>
 
-                    <div class="mt-6 flex items-center justify-around gap-4">
+                    <div class="mt-6 flex flex-col sm:flex-row items-center justify-around gap-4">
                         <!-- SVG Donut Chart -->
                         <div class="relative flex h-32 w-32 items-center justify-center">
                             @php
@@ -323,8 +323,8 @@
                 </div>
 
                 <!-- Ringkasan Keuangan Detail -->
-                <div class="rounded-xl border border-gray-100 bg-white p-6 shadow-sm lg:col-span-2 flex flex-col justify-between">
-                    <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                <div class="min-w-0 rounded-xl border border-gray-100 bg-white p-4 sm:p-6 shadow-sm lg:col-span-2 flex flex-col justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
                         <div class="flex items-center gap-2">
                             <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-50 text-sky-600">
                                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -338,20 +338,20 @@
                         </span>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 my-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 my-4">
                         <div class="rounded-xl bg-gray-50/70 p-4 border border-gray-100">
                             <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">{{ __('Penerimaan SPP Bulan Ini') }}</p>
-                            <p class="mt-2 text-2xl font-extrabold text-emerald-700">Rp {{ number_format($data['pembayaranBulanIni'], 0, ',', '.') }}</p>
+                            <p class="mt-2 text-xl sm:text-2xl font-extrabold text-emerald-700 break-words">Rp {{ number_format($data['pembayaranBulanIni'], 0, ',', '.') }}</p>
                             <p class="mt-1 text-xs text-gray-500">Tercatat di sistem administrasi pondok</p>
                         </div>
                         <div class="rounded-xl bg-rose-50/50 p-4 border border-rose-100">
                             <p class="text-xs font-medium text-rose-600 uppercase tracking-wide">{{ __('Total Tunggakan SPP') }}</p>
-                            <p class="mt-2 text-2xl font-extrabold text-rose-600">Rp {{ number_format($data['totalTunggakan'], 0, ',', '.') }}</p>
+                            <p class="mt-2 text-xl sm:text-2xl font-extrabold text-rose-600 break-words">Rp {{ number_format($data['totalTunggakan'], 0, ',', '.') }}</p>
                             <p class="mt-1 text-xs text-rose-500">{{ $data['tagihanMenunggak'] }} santri tercatat memiliki tagihan</p>
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between text-xs text-gray-500 pt-2 border-t border-gray-100">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500 pt-2 border-t border-gray-100">
                         <span>Pondok Pesantren Hamalatul Quran - Asrama Dauroh Takhtim</span>
                         <a href="{{ route('spp.cari') }}" class="font-medium text-emerald-600 hover:underline">Kelola Pembayaran SPP →</a>
                     </div>

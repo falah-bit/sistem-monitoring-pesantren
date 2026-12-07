@@ -106,11 +106,11 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
                 <!-- Kolom Kiri: Jadwal Mengajar & Setoran Hafalan Terbaru (2 kolom) -->
-                <div class="lg:col-span-2 space-y-6">
+                <div class="min-w-0 lg:col-span-2 space-y-6">
 
                     <!-- Jadwal Mengajar Hari Ini / Kelas Diampu -->
                     <div class="overflow-hidden rounded-2xl bg-white border border-gray-100 shadow-sm">
-                        <div class="flex items-center justify-between bg-emerald-900 px-6 py-4 text-white">
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-900 px-4 sm:px-6 py-4 text-white">
                             <div class="flex items-center gap-2.5">
                                 <svg class="h-5 w-5 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />

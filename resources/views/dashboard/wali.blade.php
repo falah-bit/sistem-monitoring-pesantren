@@ -9,12 +9,12 @@
     </x-slot>
 
     <div class="py-6 sm:py-8">
-        <div class="w-full px-6 sm:px-8 lg:px-10 space-y-6">
+        <div class="w-full px-4 sm:px-8 lg:px-10 space-y-6">
 
             <!-- Banner Sambutan & Tanggal (Sesuai Gaya Kotak-Kotak) -->
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <h3 class="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                    <h3 class="text-xl sm:text-2xl font-bold text-gray-900 flex flex-wrap items-center gap-2">
                         <span>Assalamu’alaikum, {{ auth()->user()->nama }}</span>
                         <span class="text-2xl" role="img" aria-label="wave">👋</span>
                     </h3>
@@ -22,7 +22,7 @@
                         {{ __('Selamat datang di Sistem Manajemen Monitoring Pondok Pesantren Hamalatul Quran') }}
                     </p>
                 </div>
-                <div class="flex items-center gap-3">
+                <div class="flex flex-wrap items-center gap-3">
                     <div class="flex items-center gap-3 rounded-xl bg-emerald-50/70 border border-emerald-100 px-4 py-2.5 shadow-sm">
                         <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-sm">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
