@@ -2,6 +2,11 @@
 
 Aplikasi web monolitik Laravel (MVC) untuk manajemen dan monitoring **Pondok Pesantren Hamalatul Quran Asrama Dauroh Takhtim**, mencakup pengelolaan data santri, setoran hafalan Al-Qur'an, absensi harian, pelanggaran & tindak lanjut, monitoring keaktifan, pembayaran SPP & infak, kuitansi PDF, serta portal/dashboard wali santri.
 
+## Link Aplikasi Online
+
+- **Web App (Railway):** [https://sistem-monitoring-pesantren-production.up.railway.app](https://sistem-monitoring-pesantren-production.up.railway.app)
+- Gunakan salah satu akun pada bagian [Akun Demo](#akun-demo-hasil-seeder) di bawah untuk mencoba login.
+
 ---
 
 ## Tech Stack
@@ -65,7 +70,7 @@ Buka browser ke `http://localhost:8000`.
   ```
 - Jalankan automated test di dalam container:
   ```bash
-  docker compose exec app php artisan test
+  docker compose exec -e APP_ENV=testing app php artisan test
   ```
 
 ---
@@ -147,6 +152,20 @@ Perintah ini akan membuat seluruh tabel database beserta role dan akun demo.
 php artisan serve
 ```
 Buka browser dan akses `http://127.0.0.1:8000`.
+
+---
+
+## Deploy ke Cloud (Railway / Docker PaaS)
+
+`Dockerfile` dan `docker/entrypoint.sh` sudah mendukung deploy ke platform seperti **Railway** atau **Render**:
+
+- Otomatis mendengarkan env `PORT` dari platform (default `80` untuk lokal).
+- Mendukung koneksi PostgreSQL lewat `DB_URL` (atau `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, serta `DB_SSLMODE=require` bila dibutuhkan).
+- Variabel opsional saat startup container:
+  - `RUN_MIGRATIONS=true` — menjalankan `php artisan migrate --force` otomatis saat start.
+  - `RUN_SEED_ROLES=true` — mengisi role bawaan (`RoleSeeder`) tanpa akun demo.
+  - `RUN_SEED_DEMO=true` — mengisi role dan seluruh akun/data demo (ubah ke `false` setelah deploy awal selesai).
+- Di produksi, gunakan `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://...`, dan `SESSION_DRIVER=database`.
 
 ---
 
