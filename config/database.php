@@ -94,7 +94,7 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
             'search_path' => 'public',
-            'sslmode' => 'prefer',
+            'sslmode' => env('DB_SSLMODE', 'prefer'),
             'dump' => [
                 // Kosongkan bila pg_dump sudah tersedia di PATH server.
                 'dump_binary_path' => env('PG_DUMP_PATH', ''),
