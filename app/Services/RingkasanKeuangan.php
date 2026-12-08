@@ -215,6 +215,7 @@ class RingkasanKeuangan
         $bulanTagihan = sprintf('%04d-%02d', $tahun, $bulanAngka);
 
         $tagihan = DataSPP::where('bulan_tagihan', $bulanTagihan)
+            ->santriTidakTerhapus()
             ->get(['status', 'nominal_tagihan', 'total_dibayar']);
 
         return [
@@ -310,6 +311,7 @@ class RingkasanKeuangan
     private function queryTagihan(string $bulan, ?int $kelasId): Builder
     {
         return DataSPP::where('bulan_tagihan', $bulan)
+            ->santriTidakTerhapus()
             ->when($kelasId !== null, fn (Builder $q) => $q
                 ->whereHas('santri', fn (Builder $s) => $s->where('kelas_id', $kelasId)));
     }

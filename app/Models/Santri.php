@@ -181,19 +181,25 @@ class Santri extends Model
     }
 
     /**
-     * Pembayaran selalu melekat pada DataSPP, sehingga keberadaan tagihan
-     * sudah mencakup riwayat pembayaran.
+     * Tagihan SPP tanpa transaksi pembayaran (mis. tagihan otomatis saat input santri)
+     * tidak menahan penghapusan permanen apabila santri belum memiliki riwayat lain.
      */
     public function memilikiRiwayat(): bool
     {
-        return $this->setoranHafalan()->exists() || $this->dataSpp()->exists()
+        $punyaPembayaranSpp = $this->dataSpp()
+            ->where(fn (Builder $q) => $q
+                ->where('total_dibayar', '>', 0)
+                ->orWhereHas('pembayaran'))
+            ->exists();
+
+        return $this->setoranHafalan()->exists() || $punyaPembayaranSpp
             || $this->infak()->exists() || $this->absensi()->exists()
             || $this->pelanggaran()->exists();
     }
 
     /**
      * Hapus santri dengan aman: yang punya riwayat dinonaktifkan + soft delete,
-     * yang tanpa riwayat dihapus permanen beserta alamatnya (composition).
+     * yang tanpa riwayat dihapus permanen beserta alamat dan tagihan kosongnya.
      *
      * @return string 'dinonaktifkan' atau 'dihapus'
      */
@@ -208,6 +214,7 @@ class Santri extends Model
                 return 'dinonaktifkan';
             }
 
+            $this->dataSpp()->delete();
             $this->alamat?->delete();
             $this->forceDelete();
 

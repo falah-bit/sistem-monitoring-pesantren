@@ -22,7 +22,7 @@ class RingkasanAdmin
      */
     public function dashboard(): array
     {
-        $tagihan = DataSPP::query()->get(['nominal_tagihan', 'total_dibayar']);
+        $tagihan = DataSPP::query()->santriTidakTerhapus()->get(['nominal_tagihan', 'total_dibayar']);
         $jumlahTagihan = $tagihan->count();
         $tagihanLunas = $tagihan->filter(
             fn (DataSPP $item) => $item->hitungSisaTagihan() <= 0

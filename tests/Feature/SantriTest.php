@@ -290,6 +290,36 @@ class SantriTest extends TestCase
         $this->assertDatabaseMissing('alamat', ['santri_id' => $santri->id]);
     }
 
+    public function test_hapus_santri_baru_dengan_tagihan_belum_dibayar_ikut_menghapus_tagihan(): void
+    {
+        $santri = Santri::simpan(
+            [
+                'nis' => '2026089',
+                'nama_lengkap' => 'Santri Salah Input',
+                'kelas_id' => Kelas::firstOrFail()->id,
+                'status' => 'AKTIF',
+                'wali_id' => null,
+            ],
+            [
+                'jalan' => 'Jalan Baru',
+                'desa' => 'Desa Baru',
+                'kecamatan' => 'Kecamatan Baru',
+                'kabupaten' => 'Kabupaten Baru',
+            ]
+        );
+
+        $this->assertDatabaseHas('data_spp', ['santri_id' => $santri->id]);
+
+        $this->actingAs($this->admin())
+            ->delete(route('santri.destroy', $santri))
+            ->assertRedirect(route('santri.index'))
+            ->assertSessionHas('success', 'Santri berhasil dihapus.');
+
+        $this->assertDatabaseMissing('santri', ['id' => $santri->id]);
+        $this->assertDatabaseMissing('alamat', ['santri_id' => $santri->id]);
+        $this->assertDatabaseMissing('data_spp', ['santri_id' => $santri->id]);
+    }
+
     public function test_hapus_santri_berriwayat_dinonaktifkan_dan_soft_deleted(): void
     {
         $santri = Santri::where('nis', '2026001')->firstOrFail();

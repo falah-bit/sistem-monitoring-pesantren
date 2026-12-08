@@ -41,6 +41,12 @@ class DataSPP extends Model
         return $query->whereColumn('data_spp.total_dibayar', '<', 'data_spp.nominal_tagihan');
     }
 
+    public function scopeSantriTidakTerhapus(Builder $query): Builder
+    {
+        // Relasi santri() memakai withTrashed(), sehingga filter deleted_at ditulis eksplisit.
+        return $query->whereHas('santri', fn (Builder $s) => $s->whereNull('santri.deleted_at'));
+    }
+
     /**
      * Satu pintu query laporan tunggakan, dipakai halaman dan export agar
      * keduanya memakai filter serta kriteria yang identik.
@@ -54,6 +60,7 @@ class DataSPP extends Model
 
         return static::query()
             ->with(['santri.kelas'])
+            ->santriTidakTerhapus()
             ->menunggak()
             ->when($keyword !== '', fn (Builder $q) => $q->whereHas('santri', fn (Builder $s) => $s
                 ->where('nama_lengkap', $operator, "%{$keyword}%")

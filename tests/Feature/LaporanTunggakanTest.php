@@ -189,4 +189,22 @@ class LaporanTunggakanTest extends TestCase
             $this->actingAs($user)->get(route('laporan.tunggakan.export'))->assertForbidden();
         }
     }
+
+    public function test_santri_yang_di_soft_delete_tidak_muncul_di_laporan_tunggakan(): void
+    {
+        $santri = $this->tagihanSatu()->santri;
+        $santri->hapusDenganAman();
+
+        $this->assertSoftDeleted('santri', ['id' => $santri->id]);
+
+        $this->actingAs($this->admin())
+            ->get(route('laporan.tunggakan'))
+            ->assertOk()
+            ->assertDontSee('Ahmad Zaki')
+            ->assertSee('Siti Fatimah')
+            ->assertSee('Rp 600.000');
+
+        $baris = (new LaporanTunggakanExport([]))->collection();
+        $this->assertFalse($baris->contains(fn ($item) => $item->santri_id === $santri->id));
+    }
 }
