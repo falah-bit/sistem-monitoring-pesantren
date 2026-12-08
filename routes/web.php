@@ -71,7 +71,6 @@ Route::middleware('auth')->group(function () {
         }
 
         Route::get('/spp/cari', [PembayaranSppController::class, 'index'])->name('spp.cari');
-        Route::get('/spp/{santri}', [PembayaranSppController::class, 'show'])->name('spp.show');
         Route::post('/spp/{dataSpp}/pembayaran', [PembayaranSppController::class, 'store'])
             ->name('spp.pembayaran');
 
@@ -87,6 +86,7 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('role:admin|pengampu')->group(function () {
+        Route::get('/spp/{santri}', [PembayaranSppController::class, 'show'])->name('spp.show');
         Route::get('/laporan/tunggakan', [LaporanTunggakanController::class, 'index'])
             ->name('laporan.tunggakan');
         Route::get('/laporan/tunggakan/export', [LaporanTunggakanController::class, 'export'])

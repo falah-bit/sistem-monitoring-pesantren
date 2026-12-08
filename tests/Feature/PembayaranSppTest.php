@@ -193,11 +193,20 @@ class PembayaranSppTest extends TestCase
         $this->assertSame(300000, $tagihan->nominal_tagihan);
     }
 
-    public function test_non_admin_ditolak_mengakses_pembayaran_spp(): void
+    public function test_pengampu_melihat_tagihan_read_only_dan_non_admin_lain_ditolak(): void
     {
         $tagihan = $this->buatTagihan();
+        $pengampu = User::where('username', 'pengampu')->firstOrFail();
 
-        foreach (['pengampu', 'guru1', 'wali1'] as $username) {
+        $this->actingAs($pengampu)->get(route('spp.cari'))->assertForbidden();
+        $this->actingAs($pengampu)->get(route('spp.show', $tagihan->santri_id))
+            ->assertOk()
+            ->assertSee($tagihan->bulan_tagihan)
+            ->assertDontSee(route('spp.pembayaran', $tagihan))
+            ->assertDontSee('Cari santri lain');
+        $this->actingAs($pengampu)->post(route('spp.pembayaran', $tagihan), $this->dataBayar($tagihan, 10000))->assertForbidden();
+
+        foreach (['guru1', 'wali1'] as $username) {
             $user = User::where('username', $username)->firstOrFail();
 
             $this->actingAs($user)->get(route('spp.cari'))->assertForbidden();

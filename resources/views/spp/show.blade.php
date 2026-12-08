@@ -28,9 +28,15 @@
                 <p class="text-sm text-gray-600">
                     NIS {{ $santri->nis }} — {{ $santri->kelas?->nama_kelas }}
                 </p>
-                <a href="{{ route('spp.cari') }}" class="mt-2 inline-block text-sm text-indigo-600 hover:text-indigo-900">
-                    {{ __('Cari santri lain') }}
-                </a>
+                @role('admin')
+                    <a href="{{ route('spp.cari') }}" class="mt-2 inline-block text-sm text-indigo-600 hover:text-indigo-900">
+                        {{ __('Cari santri lain') }}
+                    </a>
+                @else
+                    <a href="{{ route('laporan.tunggakan') }}" class="mt-2 inline-block text-sm text-emerald-700 hover:text-emerald-900">
+                        ← {{ __('Kembali ke Laporan Tunggakan') }}
+                    </a>
+                @endrole
             </div>
 
             <h3 class="text-lg font-semibold text-gray-800">{{ __('Tagihan per Bulan') }}</h3>
@@ -52,40 +58,44 @@
                     </div>
 
                     @if ($item->hitungSisaTagihan() > 0)
-                        <form method="POST" action="{{ route('spp.pembayaran', $item) }}"
-                              class="mt-4 grid gap-3 sm:grid-cols-4">
-                            @csrf
+                        @role('admin')
+                            <form method="POST" action="{{ route('spp.pembayaran', $item) }}"
+                                  class="mt-4 grid gap-3 sm:grid-cols-4">
+                                @csrf
 
-                            <div>
-                                <x-input-label for="nominal_bayar_{{ $item->id }}" :value="__('Nominal')" />
-                                <x-text-input id="nominal_bayar_{{ $item->id }}" name="nominal_bayar"
-                                              type="number" min="1" max="{{ $item->hitungSisaTagihan() }}"
-                                              class="mt-1 block w-full" :value="old('nominal_bayar')" required />
-                            </div>
+                                <div>
+                                    <x-input-label for="nominal_bayar_{{ $item->id }}" :value="__('Nominal')" />
+                                    <x-text-input id="nominal_bayar_{{ $item->id }}" name="nominal_bayar"
+                                                  type="number" min="1" max="{{ $item->hitungSisaTagihan() }}"
+                                                  class="mt-1 block w-full" :value="old('nominal_bayar')" required />
+                                </div>
 
-                            <div>
-                                <x-input-label for="tanggal_bayar_{{ $item->id }}" :value="__('Tanggal Bayar')" />
-                                <x-text-input id="tanggal_bayar_{{ $item->id }}" name="tanggal_bayar"
-                                              type="date" class="mt-1 block w-full"
-                                              :value="old('tanggal_bayar', today()->toDateString())" required />
-                            </div>
+                                <div>
+                                    <x-input-label for="tanggal_bayar_{{ $item->id }}" :value="__('Tanggal Bayar')" />
+                                    <x-text-input id="tanggal_bayar_{{ $item->id }}" name="tanggal_bayar"
+                                                  type="date" class="mt-1 block w-full"
+                                                  :value="old('tanggal_bayar', today()->toDateString())" required />
+                                </div>
 
-                            <div>
-                                <x-input-label for="jenis_{{ $item->id }}" :value="__('Jenis')" />
-                                <select id="jenis_{{ $item->id }}" name="jenis" required
-                                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
-                                    @foreach ($jenis as $option)
-                                        <option value="{{ $option->value }}" @selected(old('jenis') === $option->value)>
-                                            {{ $option->label() }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
+                                <div>
+                                    <x-input-label for="jenis_{{ $item->id }}" :value="__('Jenis')" />
+                                    <select id="jenis_{{ $item->id }}" name="jenis" required
+                                            class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                        @foreach ($jenis as $option)
+                                            <option value="{{ $option->value }}" @selected(old('jenis') === $option->value)>
+                                                {{ $option->label() }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
 
-                            <div class="flex items-end">
-                                <x-primary-button>{{ __('Bayar') }}</x-primary-button>
-                            </div>
-                        </form>
+                                <div class="flex items-end">
+                                    <x-primary-button>{{ __('Bayar') }}</x-primary-button>
+                                </div>
+                            </form>
+                        @else
+                            <p class="mt-3 text-sm text-amber-700">{{ __('Menunggu pembayaran (akses lihat saja).') }}</p>
+                        @endrole
                     @else
                         <p class="mt-3 text-sm font-medium text-green-700">{{ __('Tagihan telah lunas.') }}</p>
                     @endif
@@ -108,7 +118,9 @@
                             <th class="px-4 py-3 text-start text-xs font-medium text-gray-500 uppercase">{{ __('Bulan Tagihan') }}</th>
                             <th class="px-4 py-3 text-start text-xs font-medium text-gray-500 uppercase">{{ __('Nominal') }}</th>
                             <th class="px-4 py-3 text-start text-xs font-medium text-gray-500 uppercase">{{ __('Jenis') }}</th>
-                            <th class="px-4 py-3 text-start text-xs font-medium text-gray-500 uppercase">{{ __('Aksi') }}</th>
+                            @role('admin')
+                                <th class="px-4 py-3 text-start text-xs font-medium text-gray-500 uppercase">{{ __('Aksi') }}</th>
+                            @endrole
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200">
@@ -119,21 +131,23 @@
                                 <td class="px-4 py-3 text-sm">{{ $item->dataSpp?->bulan_tagihan }}</td>
                                 <td class="px-4 py-3 text-sm">Rp {{ number_format($item->nominal_bayar, 0, ',', '.') }}</td>
                                 <td class="px-4 py-3 text-sm">{{ $item->jenis }}</td>
-                                <td class="px-4 py-3 text-sm">
-                                    <a href="{{ route('pembayaran.kuitansi', $item) }}" target="_blank"
-                                       class="text-indigo-600 hover:text-indigo-900">
-                                        {{ __('Cetak') }}
-                                    </a>
-                                    <span class="mx-1 text-gray-300">|</span>
-                                    <a href="{{ route('pembayaran.kuitansi', ['pembayaran' => $item, 'download' => 1]) }}"
-                                       class="text-indigo-600 hover:text-indigo-900">
-                                        {{ __('Unduh PDF') }}
-                                    </a>
-                                </td>
+                                @role('admin')
+                                    <td class="px-4 py-3 text-sm">
+                                        <a href="{{ route('pembayaran.kuitansi', $item) }}" target="_blank"
+                                           class="text-indigo-600 hover:text-indigo-900">
+                                            {{ __('Cetak') }}
+                                        </a>
+                                        <span class="mx-1 text-gray-300">|</span>
+                                        <a href="{{ route('pembayaran.kuitansi', ['pembayaran' => $item, 'download' => 1]) }}"
+                                           class="text-indigo-600 hover:text-indigo-900">
+                                            {{ __('Unduh PDF') }}
+                                        </a>
+                                    </td>
+                                @endrole
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="px-4 py-3 text-sm text-gray-500">
+                                <td colspan="@role('admin') 6 @else 5 @endrole" class="px-4 py-3 text-sm text-gray-500">
                                     {{ __('Belum ada pembayaran.') }}
                                 </td>
                             </tr>
