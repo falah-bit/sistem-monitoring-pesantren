@@ -20,7 +20,7 @@ Aplikasi web monolitik Laravel (MVC) untuk manajemen dan monitoring **Pondok Pes
 | Labibah Rohmah | 202451182 |
 | Muhammad Najmul Falah | 202451043 |
 
-**Dosen Pengampu:** Tri Listyorini
+**Dosen Pengampu:** Tri Listyorini, S.Kom., M.Kom.
 
 ---
 
