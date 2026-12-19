@@ -9,6 +9,21 @@ Aplikasi web monolitik Laravel (MVC) untuk manajemen dan monitoring **Pondok Pes
 
 ---
 
+## Kelompok Bismillah
+
+| Nama Anggota | NIM |
+|---|---|
+| Muhammad Bintang Adhipura | 202451165 |
+| Akhmad Turaikhan | 202451131 |
+| Nur Qurrotu Ain | 202451158 |
+| Farisa Farda Laviani | 202451192 |
+| Labibah Rohmah | 202451182 |
+| Muhammad Najmul Falah | 202451043 |
+
+**Dosen Pengampu:** Tri Listyorini
+
+---
+
 ## Tech Stack
 
 - **PHP 8.2+** (direkomendasikan PHP 8.3+) & **Laravel 12**
